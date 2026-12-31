@@ -9,17 +9,17 @@
 | RoboTwin driver | [`11702113eb0ef07d57222e2de88770d020b925c5`](https://github.com/RoboTwin-Platform/RoboTwin/tree/11702113eb0ef07d57222e2de88770d020b925c5) |
 | XPolicyLab client and server in the author run | [`e17e8b0934d193374a1aa16d90c9f0c64ca46d2e`](https://github.com/XPolicyLab/XPolicyLab/tree/e17e8b0934d193374a1aa16d90c9f0c64ca46d2e) |
 | Base of the new adapter | [`f5b3c9ced3961ead0308a982fe72f70bad6d33b8`](https://github.com/XPolicyLab/XPolicyLab/tree/f5b3c9ced3961ead0308a982fe72f70bad6d33b8) |
+| GW-HVLA-Preview v11 dictionaries | [`97e48ca537170a1cdfe48506c350413c0f3049d8`](https://huggingface.co/SuhangXia/GW-HVLA-Preview/tree/97e48ca537170a1cdfe48506c350413c0f3049d8) |
 | Hi3R-VLA source | [`43cab20edd99557c4630186e9ac691e46a3da363`](https://github.com/cshizhe/Hi3R-VLA/tree/43cab20edd99557c4630186e9ac691e46a3da363) |
 | Base checkpoint | [`9b841a0d88a44d9ce64c5b94399590432d0bcedc`](https://huggingface.co/cshizhe/hi3r_vla/tree/9b841a0d88a44d9ce64c5b94399590432d0bcedc/robotwin2) |
 | Dataset | [`8db2b3db3c44b748a728f202b73cc305c74c657a`](https://huggingface.co/datasets/cshizhe/hi3r_robot_rgbd_data/tree/8db2b3db3c44b748a728f202b73cc305c74c657a/robotwin2) |
 | Evaluated policy | Frozen v11, `frames` variant. Frozen source-manifest SHA-256 `f882a61afbf08ed39b8a3dbb0bba9e2073d89376b4fe311063c3d953104ba732`. This identifies the historical manifest, not a Git commit. |
 
-Prepare the [RoboTwin simulation environment and assets](https://robotwin-platform.github.io/doc/usage/robotwin-install.html) in a dedicated environment. Keep the adapter checkout under the benchmark root. A local review tree contains only the XPolicyLab portion of the simulator workspace. Bring the pinned benchmark, its assets and its environment to a separate workspace for testing. Keep the local adapter and its upstream base together.
+Prepare the [RoboTwin simulation environment and assets](https://robotwin-platform.github.io/doc/usage/robotwin-install.html) in a dedicated environment. Use the [GW-HVLA-Preview adapter branch](https://github.com/SuhangXia/XPolicyLab/tree/policy/gw-hvla-preview/policy/GW_HVLA_Preview) for the XPolicyLab checkout under the benchmark root.
 
 ```text
 workspace/
   GW-HVLA-Preview/                  # core checkout
-  HuggingFace/GW-HVLA-Preview/      # preview dictionaries
   RoboTwin/
     assets/embodiments/aloha-agilex/
     env_cfg/
@@ -30,7 +30,7 @@ workspace/
 
 The renderer needs RTX support. The original runs used RTX 4090 D, SAPIEN 3.0.0b1, mplib 0.2.1, cuRobo d64c4b0, Warp 1.12.0 and a separate simulation PyTorch 2.4.1 CUDA 12.1 environment. The policy side used Python 3.10, PyTorch 2.7.0 CUDA 12.6, FlashAttention 2.8.3, BF16, NumPy 1.26.4, SciPy 1.15.3, Transformers 5.5.4, spconv-cu120 2.3.6 and torch-scatter 2.1.2 for PyTorch 2.7 / CUDA 12.6. Use the matching PyTorch C++ ABI when building FlashAttention.
 
-## Set up the local preview
+## Set up the evaluation checkpoint
 
 Follow [Installation](../README.md#installation) in the main checkout. Install the XPolicyLab dependencies in both environments. In this example `robotwin` is the provisioned simulator environment and `gw-hvla` is the policy environment. Start in `workspace/`.
 
@@ -39,11 +39,11 @@ conda run -n robotwin python -m pip install -e RoboTwin/XPolicyLab
 conda activate gw-hvla
 cd RoboTwin/XPolicyLab/policy/GW_HVLA_Preview
 bash install.sh ../../../../GW-HVLA-Preview
-bash download.sh --bundle ../../../../HuggingFace/GW-HVLA-Preview
+bash download.sh --revision 97e48ca537170a1cdfe48506c350413c0f3049d8
 bash download.sh --verify
 ```
 
-The checkpoint resolver uses `checkpoints/gw-hvla-v11/` under the adapter for this preview. The folder contains `weights/<task>.npz` and `robotwin2/{model.safetensors,config.json,processor_config.json,siglip_tokenizer/}`. Use an absolute checkpoint path as the third evaluation argument for a separately assembled tree. Always use the same bundle for all tasks. Check [hashes](../src/gw_hvla_preview/gw_config.json) before comparing results.
+The adapter downloads 50 dictionaries from [Hugging Face](https://huggingface.co/SuhangXia/GW-HVLA-Preview) and six files from the original Hi3R-VLA release into `checkpoints/gw-hvla-v11/` under the adapter directory. The folder contains `weights/<task>.npz` and `robotwin2/{model.safetensors,config.json,processor_config.json,siglip_tokenizer/}`. If you already assembled the checkpoint in the main project, you can skip both `download.sh` commands and pass its absolute path as the third argument to `eval.sh`. Use the same checkpoint for all tasks.
 
 ## Run one task
 

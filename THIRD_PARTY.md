@@ -2,7 +2,7 @@
 
 The [Apache-2.0 license](LICENSE) covers the original GW-HVLA-Preview code and documentation. Other works retain their own terms. The motion dictionaries, upstream checkpoints, training data and simulation assets are outside this software license.
 
-The proposed distribution of the motion dictionaries is on hold pending clearance of the underlying demonstration rights. The intended license for GewuAI's original contributions to those dictionaries is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This designation grants no rights to upstream material.
+The [v11 motion dictionaries](https://huggingface.co/SuhangXia/GW-HVLA-Preview/tree/97e48ca537170a1cdfe48506c350413c0f3049d8) are available on Hugging Face. GewuAI licenses its original contributions to those dictionaries under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This license grants no rights to upstream material.
 
 | Component | Use and source | Distribution in this project |
 | --- | --- | --- |
