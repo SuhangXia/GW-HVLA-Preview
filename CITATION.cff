@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite GW-HVLA-Preview. Suhang Xia and Zehong Li contributed equally as co-first authors."
+title: "GW-HVLA-Preview"
+type: software
+license: Apache-2.0
+authors:
+  - family-names: Xia
+    given-names: Suhang
+    website: "https://github.com/SuhangXia"
+  - family-names: Li
+    given-names: Zehong
+    website: "https://github.com/zehong-li"
+contact:
+  - family-names: Xia
+    given-names: Suhang
+    email: "xiasuhang.leo@foxmail.com"
+abstract: "GewuAI's RGB-D motion dictionary and frozen Hi3R-VLA controller for RoboTwin 2.0."
+keywords:
+  - robot learning
+  - bimanual manipulation
+  - RoboTwin

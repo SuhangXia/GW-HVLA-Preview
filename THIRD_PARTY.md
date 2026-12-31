@@ -1,0 +1,19 @@
+# Dependencies and attribution
+
+The [Apache-2.0 license](LICENSE) covers the original GW-HVLA-Preview code and documentation. Other works retain their own terms. The motion dictionaries, upstream checkpoints, training data and simulation assets are outside this software license.
+
+The proposed distribution of the motion dictionaries is on hold pending clearance of the underlying demonstration rights. The intended license for GewuAI's original contributions to those dictionaries is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This designation grants no rights to upstream material.
+
+| Component | Use and source | Distribution in this project |
+| --- | --- | --- |
+| Hi3R-VLA | [Model code and installation](https://github.com/cshizhe/Hi3R-VLA/tree/43cab20edd99557c4630186e9ac691e46a3da363), [RoboTwin 2.0 checkpoint and tokenizer](https://huggingface.co/cshizhe/hi3r_vla/tree/9b841a0d88a44d9ce64c5b94399590432d0bcedc/robotwin2) | Fetched from upstream. The loader uses the authors' inference implementation. No permission to redistribute these assets is granted by this repository. |
+| Clean demonstrations | [Original dataset, labeled MIT](https://huggingface.co/datasets/TianxingChen/RoboTwin2.0), [data export](https://huggingface.co/datasets/cshizhe/hi3r_robot_rgbd_data/tree/8db2b3db3c44b748a728f202b73cc305c74c657a/robotwin2) and [conversion notes](https://github.com/cshizhe/Hi3R-VLA/blob/43cab20edd99557c4630186e9ac691e46a3da363/experiments/robotwin2/README.md) | Downloaded for local processing. No training videos or raw tables are distributed. Dictionaries encode quantized trajectories, which can be reconstructed. Confirm permission for those derivatives before distribution. |
+| RoboTwin | [Benchmark and setup](https://github.com/RoboTwin-Platform/RoboTwin/tree/11702113eb0ef07d57222e2de88770d020b925c5) | [Benchmark source license](https://github.com/RoboTwin-Platform/RoboTwin/blob/11702113eb0ef07d57222e2de88770d020b925c5/LICENSE). Robot description, camera settings, simulator and assets stay in the user's benchmark checkout. |
+| XPolicyLab | [Reference interface](https://github.com/XPolicyLab/XPolicyLab/tree/f5b3c9ced3961ead0308a982fe72f70bad6d33b8/policy/demo_policy) and [Apache-2.0 license](https://github.com/XPolicyLab/XPolicyLab/blob/f5b3c9ced3961ead0308a982fe72f70bad6d33b8/LICENSE) | Adapter scripts and deployment loop derive from the upstream demo and remain in that repository. |
+| Upstream model initialization | [Hi3R-VLA initialization guide](https://github.com/cshizhe/Hi3R-VLA/blob/43cab20edd99557c4630186e9ac691e46a3da363/INSTALLATION.md), [Utonia](https://huggingface.co/Pointcept/Utonia), [SigLIP 2](https://huggingface.co/google/siglip2-so400m-patch16-256) | The frozen RoboTwin checkpoint is sufficient for our post-training. Training Hi3R-VLA from scratch is outside this release. |
+
+The original dataset and the rerendered export are separate distributions. We have not established a blanket redistribution grant for the export or the Hi3R-VLA checkpoint. Retain the applicable copyright and permission notices with any covered material.
+
+The Utonia weight card specifies CC BY-NC 4.0. Pointcept grants additional conditional research and evaluation permissions, including for companies. The SigLIP 2 model card specifies Apache-2.0. These labels describe the respective inputs. They do not establish the license of a later checkpoint or authorize commercial deployment of this system.
+
+Preserve all upstream notices. Check the original code, checkpoint, tokenizer, dataset, underlying component and benchmark asset terms before publication or redistribution. In particular, review the [Pointcept notice](https://github.com/Pointcept/PointTransformerV3/blob/4e277e6802eb3a6299fd71f707394d918b96f5fc/NOTICE) and applicable model terms for the specific checkpoint. No independent redistribution license for the external artifacts is asserted here.

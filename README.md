@@ -77,4 +77,8 @@ For an end-to-end command see [Run one task](docs/REPRODUCE.md#run-one-task). Th
 
 **Technical contact** · [Suhang Xia](https://github.com/SuhangXia) · [xiasuhang.leo@foxmail.com](mailto:xiasuhang.leo@foxmail.com)
 
-The [technical report](docs/TECHNICAL_REPORT.md) is in preparation. See [CITATION.cff](CITATION.cff) for the software citation. The code and model-weight licenses are each pending. Third-party assets retain their own terms.
+See the [technical report](docs/TECHNICAL_REPORT.md) for the evaluation protocol and [CITATION.cff](CITATION.cff) for the software citation.
+
+## License
+
+GW-HVLA-Preview's original code and documentation are licensed under [Apache-2.0](LICENSE). The motion dictionaries are distributed separately, subject to clearance of the underlying demonstration rights. The intended license for our original contributions to those dictionaries is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [third-party terms](THIRD_PARTY.md) for the upstream data, model and simulator.

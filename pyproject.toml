@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gw-hvla-preview"
+version = "0.1.0.dev11"
+description = "GewuAI RGB-D demonstration dictionaries and Hi3R-VLA policy for RoboTwin 2.0"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==1.26.4", "scipy==1.15.3", "pyyaml>=6",
+    "huggingface-hub>=1.0", "pyarrow>=15", "av>=14"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+gw_hvla_preview = ["*.json"]

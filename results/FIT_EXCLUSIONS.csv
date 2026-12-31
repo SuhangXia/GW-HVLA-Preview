@@ -1,0 +1,13 @@
+task,training_episode,reason
+hanging_mug,21,unseen contact surface
+hanging_mug,45,unseen contact surface
+place_a2b_right,23,off-centre contact in training
+place_object_basket,49,no second interaction
+place_object_scale,38,unseen contact surface
+place_object_stand,4,unseen contact surface
+put_bottles_dustbin,28,bottle cross-section unavailable
+put_bottles_dustbin,30,bottle moved before grasp
+put_bottles_dustbin,31,disagreement on bottle count
+put_object_cabinet,9,unseen contact surface
+put_object_cabinet,23,unseen contact surface
+put_object_cabinet,30,unseen contact surface
